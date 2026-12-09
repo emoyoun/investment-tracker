@@ -1,8 +1,8 @@
 {
   "_schema": "Each row: id, class(live|filing|event), value, status(clear|amber|red|watch), proposed_status, rationale, confidence(high|medium|low), series_id, source, citation(URL), as_of(YYYY-MM-DD), next_release. RULES: (1) live/filing status is derived deterministically from value vs trigger. (2) event rows — the agent may self-promote clear->amber WITH a citation; amber->red and any de-escalation go in proposed_status for user confirm, never in status. (3) No citation => no status change on event/filing rows (the console rejects it). (4) confidence defaults to 'medium' if unstated. (5) reputable secondary sources (Reuters/BBG/FT) are acceptable when the primary isn't out yet.",
   "_paste_note": "The agent writes only the mutable fields (value, status, proposed_status, rationale, confidence, citation, as_of, next_release). The console holds the static definitions (names, conditions, guardrails, trigger). Paste this whole object, or just a {\"asOf\":..,\"posture\":..,\"rows\":[..]} with the ids you changed.",
-  "asOf": "2026-12-08",
-  "posture": "Live 10Y 5.00%/30Y 5.37%; 2Y 4.79% FRED (2YY=F unusable); USD/JPY 160.64; SOXX 131.86 post 3:1 (−39.7% from $218.67); HYG/LQD stable (−0.2%/−0.0%); VIX~22.2 / SPY Mon −1.0% with yen soft ~160.6 — no tw fires. ⚠️ 7 rows on lagged FRED data: r-dgs2, r-dfii10, r-dff, cr-hy-oas, cr-ig-oas, cr-ccc-oas, fx-broad-usd — verify live before any deploy/protect decision.",
+  "asOf": "2026-12-09",
+  "posture": "Live 10Y 5.00%/30Y 5.37%; 2Y 4.79% FRED (2YY=F unusable); USD/JPY 161.26; SOXX 130.95 post 3:1 (−40.1% from $218.67); HYG/LQD stable (+0.1%/+0.0%); VIX~22.8 / SPY Tue +0.4% with yen soft ~161.3 — no tw fires. ⚠️ 7 rows on lagged FRED data: r-dgs2, r-dfii10, r-dff, cr-hy-oas, cr-ig-oas, cr-ccc-oas, fx-broad-usd — verify live before any deploy/protect decision.",
   "notes": "WSHR (30% core) is ballast vs equity/AI-demand crash but is the MOST rate-shock-exposed sleeve (stable-compounder cohort de-rates on rising real rates — the Patel/Winton/El-Erian crowding-out victims). True hedges for the rate-shock scenario = cash (>10%, on top) + gold, NOT WSHR. In a rate shock, WSHR + growth + rate-sensitive software soften together; cash is the only clean ballast.",
   "anchor": {
     "soxx_peak": 218.67,
@@ -14,7 +14,7 @@
     }
   },
   "indicators": {
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-09",
     "series": {
       "PCEPILFE": {
         "label": "Core PCE price index (YoY drives tw3)",
@@ -25,14 +25,14 @@
       },
       "VIXCLS": {
         "label": "VIX close (tw6)",
-        "value": "21.67",
-        "as_of": "2026-12-04",
+        "value": "23.26",
+        "as_of": "2026-12-07",
         "citation": "https://fred.stlouisfed.org/series/VIXCLS"
       },
       "DEXJPUS": {
         "label": "USD/JPY (tw6)",
-        "value": "159.28",
-        "as_of": "2026-11-23",
+        "value": "160.55",
+        "as_of": "2026-12-04",
         "citation": "https://fred.stlouisfed.org/series/DEXJPUS"
       },
       "WALCL": {
@@ -44,8 +44,8 @@
       },
       "BAMLH0A1HYBB": {
         "label": "BB OAS (BB<->CCC compression, cr-ccc-oas)",
-        "value": "2.1",
-        "as_of": "2026-12-04",
+        "value": "2.17",
+        "as_of": "2026-12-07",
         "citation": "https://fred.stlouisfed.org/series/BAMLH0A1HYBB"
       },
       "DGS10": {
@@ -201,13 +201,13 @@
       "trigger": "Sustained >4.25% -> Donnelly falsified.",
       "source": "FRED",
       "series_id": "DGS2",
-      "value": "[STALE as-of 2026-12-04] 4.79%",
+      "value": "[STALE as-of 2026-12-07] 4.79%",
       "status": null,
       "proposed_status": null,
       "rationale": null,
       "confidence": "medium",
       "citation": "https://fred.stlouisfed.org/series/DGS2",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -222,7 +222,7 @@
       "rationale": null,
       "confidence": "medium",
       "citation": "https://finance.yahoo.com/quote/%5ETYX",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "next_release": "daily"
     },
     {
@@ -237,7 +237,7 @@
       "rationale": null,
       "confidence": "medium",
       "citation": "https://finance.yahoo.com/quote/%5ETNX",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "next_release": "daily"
     },
     {
@@ -246,13 +246,13 @@
       "trigger": "Turns negative -> repression live; sharp spike -> gold headwind.",
       "source": "FRED",
       "series_id": "DFII10",
-      "value": "[STALE as-of 2026-12-04] 2.90%",
+      "value": "[STALE as-of 2026-12-07] 2.89%",
       "status": null,
       "proposed_status": null,
       "rationale": null,
       "confidence": "medium",
       "citation": "https://fred.stlouisfed.org/series/DFII10",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -261,13 +261,13 @@
       "trigger": "Actual Sept hike -> hawkish tail live.",
       "source": "FRED",
       "series_id": "DFF",
-      "value": "[STALE as-of 2026-12-04] 3.89%",
+      "value": "[STALE as-of 2026-12-07] 3.89%",
       "status": null,
       "proposed_status": null,
       "rationale": null,
       "confidence": null,
       "citation": "https://fred.stlouisfed.org/series/DFF",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -276,13 +276,13 @@
       "trigger": ">=3.75% risk-off underway; >=5% serious stress.",
       "source": "FRED",
       "series_id": "BAMLH0A0HYM2",
-      "value": "[STALE as-of 2026-12-04] 3.55%",
+      "value": "[STALE as-of 2026-12-07] 3.63%",
       "status": null,
       "proposed_status": null,
       "rationale": null,
       "confidence": null,
       "citation": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -291,13 +291,13 @@
       "trigger": ">=1.25% amber; red if >=1.75% or (>=1.25% and HY>=4%).",
       "source": "FRED",
       "series_id": "BAMLC0A0CM",
-      "value": "[STALE as-of 2026-12-04] 0.94%",
+      "value": "[STALE as-of 2026-12-07] 0.96%",
       "status": null,
       "proposed_status": null,
       "rationale": null,
       "confidence": null,
       "citation": "https://fred.stlouisfed.org/series/BAMLC0A0CM",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -306,13 +306,13 @@
       "trigger": "BB<->CCC compression/reversal (weekly); absolute backstop red >=12%.",
       "source": "FRED",
       "series_id": "BAMLH0A3HYC",
-      "value": "[STALE as-of 2026-12-04] 13.58%",
+      "value": "[STALE as-of 2026-12-07] 13.64%",
       "status": "amber",
       "proposed_status": null,
       "rationale": "Not BB-CCC compression. CCC OAS 14.17% vs BB OAS 2.28% on Nov 26 — gap 11.89pp, versus 11.51pp on Nov 19 (CCC 13.61% / BB 2.10%). CCC widened 56bp and BB 18bp, so the gap widened again. That is the distressed tier pulling away, not reach-for-yield. The console's >=12% backstop still auto-reds; stored status stays amber.",
       "confidence": "medium",
       "citation": "https://fred.stlouisfed.org/series/BAMLH0A3HYC",
-      "as_of": "2026-12-04",
+      "as_of": "2026-12-07",
       "next_release": "daily"
     },
     {
@@ -351,10 +351,10 @@
       "trigger": "SCENARIO DISCRIMINATOR. Yields-up + spreads CALM = valuation event (buyable dip). Yields-up + spreads WIDENING broadly (esp. bank/IG/HY) = crowding-out biting (protect ballast, do NOT deploy). Yields-up + widening specifically in AI/neocloud names = circularity cracking. Watch the DIVERGENCE: AI-winner spreads tight while everyone-else widens = purest crowding-out signature. Gates cash deployment: deploy on FCF-yield only once credit confirms a valuation (not solvency) event.",
       "source": "FRED ICE BofA OAS; AI-issuer CDS (Oracle/CoreWeave/neoclouds)",
       "series_id": "BAMLH0A0HYM2, BAMLC0A4CBBB, BAMLH0A1HYBB",
-      "value": "HY 3.77% (Nov 26) / IG 0.99% — junk at the risk-off line, IG still calm; AI-infra at records. Not crowding-out: 10Y eased from 5.04% to 4.94%. Live proxy (Yahoo, 2026-12-08): HYG 76.16 (−0.2%), LQD 103.21 (−0.0%) — credit stable intraday.",
+      "value": "HY 3.77% (Nov 26) / IG 0.99% — junk at the risk-off line, IG still calm; AI-infra at records. Not crowding-out: 10Y eased from 5.04% to 4.94%. Live proxy (Yahoo, 2026-12-09): HYG 76.21 (+0.1%), LQD 103.23 (+0.0%) — credit stable intraday.",
       "status": "amber",
       "proposed_status": null,
-      "rationale": "HY OAS 3.52% (Nov 19) → 3.76% (Nov 20) → 3.63% (Nov 23) → 3.77% (Nov 26). IG 0.94% → 0.99%. BBB 1.17% → 1.24%. Not a proposed red. The crowding-out test is yields up and broad credit widening. The 10Y is about 4.94% versus 5.04% on Nov 19, so the long end eased, and IG at 0.99% is not toward ~120bp. HY at 3.77% is through the ~350bp line and the 3.75% risk-off confirmer, but it is not broad: BBB is 1.24% and the ETF proxy is stable. The divergence — AI-infra at records, IG still calm — is why this stays amber. The live proxy does not override the lagged OAS. Live proxy (Yahoo, 2026-12-08): HYG 76.16 (−0.2%), LQD 103.21 (−0.0%) — credit stable intraday.",
+      "rationale": "HY OAS 3.52% (Nov 19) → 3.76% (Nov 20) → 3.63% (Nov 23) → 3.77% (Nov 26). IG 0.94% → 0.99%. BBB 1.17% → 1.24%. Not a proposed red. The crowding-out test is yields up and broad credit widening. The 10Y is about 4.94% versus 5.04% on Nov 19, so the long end eased, and IG at 0.99% is not toward ~120bp. HY at 3.77% is through the ~350bp line and the 3.75% risk-off confirmer, but it is not broad: BBB is 1.24% and the ETF proxy is stable. The divergence — AI-infra at records, IG still calm — is why this stays amber. The live proxy does not override the lagged OAS. Live proxy (Yahoo, 2026-12-09): HYG 76.21 (+0.1%), LQD 103.23 (+0.0%) — credit stable intraday.",
       "confidence": "medium",
       "citation": "https://fred.stlouisfed.org/series/BAMLH0A0HYM2",
       "as_of": "2026-12-04",
@@ -366,13 +366,13 @@
       "trigger": "Disorderly JPY strengthening = yen-carry unwind. Judge on the move, not the level.",
       "source": "FRED",
       "series_id": "DEXJPUS",
-      "value": "160.64",
+      "value": "161.26",
       "status": "amber",
       "proposed_status": "clear",
       "rationale": "Not a disorderly yen strengthening. JPY=X is 159.58 on 2026-11-30, softer than Friday's 159.28 and Monday-last-week's 159.30, after the 160 test. Carry-unwind risk is a fast drop in USD/JPY, and this week did not deliver one. MoF's Nov 30 monthly print is ¥0 for Oct 29–Nov 26, the third straight month at zero. The last operations are still Jul 30 / Jul 31 / Aug 3. Proposed clear stands. Status stays amber until you accept it.",
       "confidence": "medium",
       "citation": "https://finance.yahoo.com/quote/JPY=X",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "next_release": "daily"
     },
     {
@@ -426,13 +426,13 @@
       "trigger": "Peak $656. Rungs: -20% $524.80 (fired), -25% $492.00 (fired), -30% $459.20 (Bucket C), -40% $393.60.",
       "source": "index / ETF quote",
       "series_id": "^SOX / SOXX",
-      "value": "131.86",
+      "value": "130.95",
       "status": null,
       "proposed_status": null,
       "rationale": "SOXX 138.62 (+3.4% vs Friday's 134.07). Drawdown 36.6% from the adjusted $218.67 peak. The −30% Bucket C rung ($153.07) is through. The −40% rung ($131.20) is not through. ^SOX 9,474.30. Do not set status; the console derives the rungs. BEHAVIOURAL: do not add. AI-infra CDS made new wides this week (CoreWeave 5y 1,314bp on Nov 25 and still there on Nomura's Nov 27 note) and did not heal when the equity tape bounced. Semis are off their low and the sleeve's credit stayed wide.",
       "confidence": "high",
       "citation": "https://finance.yahoo.com/quote/SOXX",
-      "as_of": "2026-12-08",
+      "as_of": "2026-12-09",
       "next_release": "daily"
     },
     {
